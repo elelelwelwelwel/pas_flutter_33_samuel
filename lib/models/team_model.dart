@@ -1,5 +1,5 @@
 // To parse this JSON data, do
-// final premierLeagueModel = premierLeagueModelFromJson(jsonString);
+//    final premierLeagueModel = premierLeagueModelFromJson(jsonString);
 import 'dart:convert';
 
 PremierLeagueModel premierLeagueModelFromJson(String str) =>
@@ -46,6 +46,4 @@ class Team {
     "strBadge": strBadge,
     "strDescriptionEn": strDescriptionEn,
   };
-
-  Object? operator [](String other) {}
 }

@@ -12,18 +12,21 @@ class DetailMakananPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(controller.makanan.namaMakanan)),
-      body: Container(
-        margin: EdgeInsets.all(10),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Image.network(
-                controller.makanan.gambarMakanan,
-                width: 200,
-                height: 200,
+      body: SingleChildScrollView(
+        child: Container(
+          margin: EdgeInsets.all(10),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Image.network(
+                  controller.makanan.gambarMakanan,
+                  width: 200,
+                  height: 200,
+                  errorBuilder: (context, error, stackTrace) =>
+                      const Icon(Icons.broken_image, size: 100),
+                ),
               ),
-            ),
             SizedBox(height: 20),
             Text(
               controller.makanan.namaMakanan,
@@ -60,7 +63,7 @@ class DetailMakananPage extends StatelessWidget {
 
             ElevatedButton(
               onPressed: () {
-                int qty = int.tryParse(qtyController.text) ?? 0;
+                int qty = int.parse(qtyController.text);
                 controller.calculateTicket(qty, controller.grandTotal.value);
               },
               child: const Text('Hitung Total Pembayaran'),
@@ -81,6 +84,7 @@ class DetailMakananPage extends StatelessWidget {
                   style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.green),
                 )),
           ],
+        ),
         ),
       ),
     );
