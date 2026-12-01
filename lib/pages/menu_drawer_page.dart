@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:pas_flutter_33_samuel/controller/cart_controller.dart';
 import 'package:pas_flutter_33_samuel/controller/menu_drawer.controller.dart';
+import 'package:pas_flutter_33_samuel/routes.dart';
 
 class MenuDrawerPage extends StatelessWidget {
   MenuDrawerPage({super.key});
 
   final MenuDrawerController controller = Get.put(MenuDrawerController());
+  final CartController cartController = Get.isRegistered<CartController>()
+      ? Get.find<CartController>()
+      : Get.put(CartController());
 
   @override
   Widget build(BuildContext context) {
@@ -14,6 +19,12 @@ class MenuDrawerPage extends StatelessWidget {
         appBar: AppBar(
           title: Text(controller.currentTitle),
           backgroundColor: Color.fromARGB(255, 195, 255, 241),
+          actions: [
+            IconButton(
+              onPressed: () => Get.toNamed(Routes.keranjang),
+              icon: Icon(Icons.shopping_cart),
+            ),
+          ],
         ),
         body: IndexedStack(
           index: controller.selectedIndex.value,

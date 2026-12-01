@@ -12,14 +12,14 @@ class ListMakananController extends GetxController {
     MakananModel(
       namaMakanan: 'Ayam Bakar Madu',
       hargaMakanan: '30.000',
-      gambarMakanan: 'https://tourism.kuduskab.go.id/wp-content/uploads/2024/12/lentog-tanjung-3-1024x683.jpg',
+      gambarMakanan: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQqGJ5sJnM7nIuDoqjOp6aImVCwUznxpk_0KVGRWRTgg&s=10',
       deskripsiMakanan:
           'Ayam bakar olesan madu murni lengkap dengan sambal terasi dan lalapan.',
     ),
     MakananModel(
       namaMakanan: 'Sate Ayam Madura',
       hargaMakanan: '28.000',
-      gambarMakanan: 'https://tourism.kuduskab.go.id/wp-content/uploads/2024/10/DSC05157-e1731813463632.jpg',
+      gambarMakanan: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpsxKDN7GwMh8rykAtImSS4eW-29R09Qq5pWbuEYnpiw&s=10',
       deskripsiMakanan:
           '10 tusuk sate ayam daging pilihan dengan siraman bumbu kacang kental.',
     ),

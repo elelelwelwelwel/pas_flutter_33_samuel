@@ -9,7 +9,7 @@ class MenuDrawerController extends GetxController {
 
   final List<Widget> listPages = [HomePage(), FeatPage(), ProfilePage()];
 
-  final List<String> pageTitles = ['Home', 'History', 'Profile'];
+  final List<String> pageTitles = ['Home', 'Feat', 'Profile'];
 
   String get currentTitle => pageTitles[selectedIndex.value];
 

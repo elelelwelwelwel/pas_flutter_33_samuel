@@ -2,7 +2,7 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:pas_flutter_33_samuel/models/login_model.dart';
-import 'package:pas_flutter_33_samuel/pages/menu_drawer_page.dart';
+import 'package:pas_flutter_33_samuel/routes.dart';
 
 class LoginController extends GetxController {
   TextEditingController txtUsername = TextEditingController();
@@ -30,12 +30,11 @@ class LoginController extends GetxController {
           },
         );
 
-        isLoading.value = false;
         if (response.statusCode == 200) {
           loginModel.value = loginModelFromJson(response.body);
           if (loginModel.value?.status == true) {
             Get.snackbar("berhasil", loginModel.value!.message.toString());
-            Get.to(() => MenuDrawerPage());
+            Get.offAllNamed(Routes.menu_drawer);
           } else {
             Get.snackbar("gagal", loginModel.value!.message.toString());
           }
@@ -44,6 +43,8 @@ class LoginController extends GetxController {
         }
       } catch (e) {
         Get.snackbar("gagal", e.toString());
+      } finally {
+        isLoading.value = false;
       }
     }
   }
