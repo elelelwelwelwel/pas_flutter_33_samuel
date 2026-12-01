@@ -22,11 +22,9 @@ class CartController extends GetxController {
 
   double get nominalDiskon => subtotal * (diskonPersen / 100);
 
-  double get subtotalSetelahDiskon => subtotal - nominalDiskon;
+  double get ppn => subtotal * 0.05;
 
-  double get ppn => subtotalSetelahDiskon * 0.05;
-
-  double get totalBayar => subtotalSetelahDiskon + ppn;
+  double get totalBayar => subtotal - nominalDiskon + ppn;
 
   /// Adds [qty] of [makanan] to the cart, accumulating if the item already exists.
   void addToCart(MakananModel makanan, int qty) {
