@@ -87,10 +87,10 @@ class KeranjangPage extends StatelessWidget {
                 'Subtotal: Rp ${cartController.subtotal.toStringAsFixed(0)}',
               ),
               Text(
-                'Diskon (${cartController.diskonPersen.toStringAsFixed(0)}%): Rp ${cartController.nominalDiskon.toStringAsFixed(0)}',
+                'PPN (5%): Rp ${cartController.ppn.toStringAsFixed(0)}',
               ),
               Text(
-                'PPN (5%): Rp ${cartController.ppn.toStringAsFixed(0)}',
+                'Diskon (${cartController.diskonPersen.toStringAsFixed(0)}%): Rp ${cartController.nominalDiskon.toStringAsFixed(0)}',
               ),
               const Divider(),
               Text(

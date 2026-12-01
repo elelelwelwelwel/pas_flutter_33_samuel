@@ -12,6 +12,8 @@ class CartController extends GetxController {
   double get subtotal =>
       cartItems.fold(0.0, (sum, item) => sum + item.itemTotal);
 
+  double get ppn => subtotal * 0.05;
+
   /// Automatic discount: <500.000 = 3%, 500.000-1.000.000 = 4%, >1.000.000 = 5%.
   double get diskonPersen {
     if (subtotal <= 0) return 0.0;
@@ -22,9 +24,7 @@ class CartController extends GetxController {
 
   double get nominalDiskon => subtotal * (diskonPersen / 100);
 
-  double get ppn => subtotal * 0.05;
-
-  double get totalBayar => subtotal - nominalDiskon + ppn;
+  double get totalBayar => subtotal + ppn - nominalDiskon;
 
   /// Adds [qty] of [makanan] to the cart, accumulating if the item already exists.
   void addToCart(MakananModel makanan, int qty) {
