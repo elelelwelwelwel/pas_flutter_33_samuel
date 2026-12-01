@@ -26,23 +26,20 @@ class FeatPage extends StatelessWidget {
         }
 
         return ListView.builder(
-          padding: const EdgeInsets.all(10),
+          padding: const EdgeInsets.all(15),
           itemCount: teamsList.length,
           itemBuilder: (context, index) {
             final team = teamsList[index];
 
             return Card(
-              elevation: 3,
-              margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
+              elevation: 5,
+              margin: const EdgeInsets.all(6),
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
+                padding: const EdgeInsets.all(8),
                 child: ListTile(
                   leading: SizedBox(
-                    width: 55,
-                    height: 55,
+                    width: 105,
+                    height: 105,
                     child: Image.network(
                       team.strBadge,
                       fit: BoxFit.contain,
@@ -57,19 +54,11 @@ class FeatPage extends StatelessWidget {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  subtitle: Row(
-                    children: [
-                      const Icon(Icons.stadium_outlined, size: 16, color: Colors.grey),
-                      const SizedBox(width: 4),
-                      Expanded(
-                        child: Text(
-                          team.strStadium.isNotEmpty ? team.strStadium : "-",
-                          style: const TextStyle(fontSize: 13, color: Colors.black87),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ],
+                  subtitle: Text(
+                    "Stadion: ${team.strStadium.isNotEmpty ? team.strStadium : '-'}",
+                    style: const TextStyle(fontSize: 13, color: Colors.black87),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ),

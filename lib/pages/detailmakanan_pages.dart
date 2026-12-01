@@ -12,21 +12,20 @@ class DetailMakananPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(controller.makanan.namaMakanan)),
-      body: SingleChildScrollView(
-        child: Container(
-          margin: EdgeInsets.all(10),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Center(
-                child: Image.network(
-                  controller.makanan.gambarMakanan,
-                  width: 200,
-                  height: 200,
-                  errorBuilder: (context, error, stackTrace) =>
-                      const Icon(Icons.broken_image, size: 100),
-                ),
+      body: Container(
+        margin: EdgeInsets.all(10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Image.network(
+                controller.makanan.gambarMakanan,
+                width: 200,
+                height: 200,
+                errorBuilder: (context, error, stackTrace) =>
+                    const Icon(Icons.broken_image, size: 100),
               ),
+            ),
             SizedBox(height: 20),
             Text(
               controller.makanan.namaMakanan,
@@ -44,10 +43,15 @@ class DetailMakananPage extends StatelessWidget {
               style: TextStyle(fontSize: 14),
             ),
 
-            Obx(() => Text(
-                  'Pilihan: ${controller.pilihanMakanan.value} (Rp ${controller.hargaMakanan.value})',
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                )),
+            Obx(
+              () => Text(
+                'Pilihan: ${controller.pilihanMakanan.value} (Rp ${controller.hargaMakanan.value})',
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
             const SizedBox(height: 16),
 
             TextField(
@@ -59,7 +63,6 @@ class DetailMakananPage extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-
 
             ElevatedButton(
               onPressed: () {
@@ -76,15 +79,20 @@ class DetailMakananPage extends StatelessWidget {
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
-            Obx(() => Text('Subtotal: Rp ${controller.subtotal.value.toStringAsFixed(0)}')),
-            Obx(() => Text('PPN (11%): Rp ${controller.banyakPPN.value.toStringAsFixed(0)}')),
+            Obx(() => Text('Subtotal: Rp ${controller.subtotal.value}')),
+            Obx(() => Text('PPN (11%): Rp ${controller.banyakPPN.value}')),
             const Divider(),
-            Obx(() => Text(
-                  'Total Akhir: Rp ${controller.grandTotal.value.toStringAsFixed(0)}',
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.green),
-                )),
+            Obx(
+              () => Text(
+                'Total Akhir: Rp ${controller.grandTotal.value}',
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.green,
+                ),
+              ),
+            ),
           ],
-        ),
         ),
       ),
     );
